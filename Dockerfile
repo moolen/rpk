@@ -7,7 +7,7 @@ COPY ui/public ./public
 COPY ui/index.html ui/vite.config.ts ui/tsconfig.json ./
 RUN npm run build
 
-FROM golang:1.26-alpine AS builder
+FROM golang:1.27-alpine AS builder
 WORKDIR /build
 RUN apk add --no-cache git make
 COPY go.mod go.sum ./
@@ -16,7 +16,7 @@ COPY cmd/ cmd/
 COPY internal/ internal/
 RUN CGO_ENABLED=0 GOOS=linux go build -o spectre ./cmd/spectre
 
-FROM alpine:3.24
+FROM alpine:3.25
 WORKDIR /app
 RUN apk add --no-cache ca-certificates tzdata
 COPY --from=builder /build/spectre .
